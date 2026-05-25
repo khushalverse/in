@@ -1,0 +1,488 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --blue-rgb: 237 245 255;
+  --green-rgb: 125 161 35;
+}
+
+body {
+  font-family: "Work Sans", sans-serif;
+}
+
+body:has(.card[data-color="blue"]:hover) {
+  background-color: rgb(var(--blue-rgb) / 25%);
+}
+
+body:has(.card[data-color="green"]:hover) {
+  background-color: rgb(var(--green-rgb) / 25%);
+}
+
+@layer utilities {
+  .max-container {
+    @apply max-w-5xl mx-auto sm:p-16 pb-12 !pt-[126px] px-8 min-h-[calc(100vh-80px)];
+  }
+
+  .head-text {
+    @apply sm:text-5xl text-3xl font-semibold sm:leading-snug font-poppins;
+  }
+
+  .subhead-text {
+    @apply font-semibold sm:text-3xl text-xl relative font-poppins;
+  }
+
+  .blue-gradient_text {
+    @apply bg-gradient-to-r from-[#00c6ff] to-[#0072ff] bg-clip-text text-transparent;
+  }
+
+  .input {
+    @apply bg-white border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 mt-2.5 font-normal shadow-card;
+  }
+
+  .textarea {
+    @apply block p-2.5 w-full text-sm text-gray-900 bg-white rounded-lg border border-gray-200 focus:ring-blue-500 focus:border-blue-500 mt-2.5 font-normal shadow-card;
+  }
+
+  .btn {
+    @apply text-white bg-gradient-to-r from-[#00c6ff] to-[#0072ff] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center;
+  }
+
+  .header {
+    @apply flex justify-between items-center sm:px-16 px-8 py-4 max-w-5xl mx-auto absolute top-0 bg-transparent z-10 right-0 left-0;
+  }
+
+  .footer {
+    @apply max-w-5xl mx-auto sm:px-16 pb-6 px-8 flex flex-col gap-7;
+  }
+
+  .footer-container {
+    @apply flex flex-wrap gap-7 items-center justify-between;
+  }
+
+  .info-box {
+    @apply mx-5 relative flex text-white flex-col gap-3 max-w-2xl neo-brutalism-blue pt-4 pb-12 px-8;
+  }
+
+  .neo-btn {
+    @apply py-3 px-6 rounded-lg text-blue-500 text-center font-semibold sm:w-1/2 w-[90%] -bottom-5 absolute mx-auto right-0 left-0 flex justify-center items-center gap-3;
+  }
+
+  .cta {
+    @apply w-full flex items-center md:flex-row flex-col sm:mt-16 mt-8 gap-7;
+  }
+
+  .cta-text {
+    @apply text-black-500 font-extrabold flex-1 text-3xl max-md:text-center;
+  }
+}
+
+.glassmorphism {
+  background: rgba(8, 116, 239, 0.07);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.logo {
+  border-radius: 8.889px;
+  background: #fff;
+  box-shadow: 0px 10px 35px -4px rgba(67, 83, 255, 0.15),
+    0px 1.5px 4px -1px rgba(67, 83, 255, 0.2);
+}
+
+.block-container {
+  position: relative;
+  transition: 250ms;
+  perspective: 500px;
+}
+
+.block-container .btn-back {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: inherit;
+  height: inherit;
+  transition: 250ms;
+  transform-style: preserve-3d;
+  transform-origin: bottom right;
+  transform: rotateZ(15deg);
+  will-change: transform;
+  box-shadow: 16px 0 40px #e4e4e4;
+}
+
+.block-container .btn-back-red {
+  background: linear-gradient(135deg, #ff4b1f -20%, #ff9068 120%);
+}
+
+.block-container .btn-back-green {
+  background: linear-gradient(135deg, #adfda2 -20%, #11d3f3 120%);
+}
+
+.block-container .btn-back-yellow {
+  background: linear-gradient(135deg, #f7971e -20%, #ffd200 120%);
+}
+
+.block-container .btn-back-blue {
+  background: linear-gradient(135deg, #0061ff -20%, #60efff 120%);
+}
+
+.block-container .btn-back-orange {
+  background: linear-gradient(135deg, #ff0f7b -20%, #f89b29 120%);
+}
+
+.block-container .btn-back-pink {
+  background: linear-gradient(135deg, #e81cff -20%, #40c9ff 120%);
+}
+
+.block-container .btn-back-black {
+  background: linear-gradient(135deg, #0a1647 -20%, #e4e7e4 120%);
+}
+
+.block-container .btn-front {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: inherit;
+  height: inherit;
+  background-color: #ffffff33;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  transition: 250ms;
+  transform-style: preserve-3d;
+  transform-origin: top left;
+  overflow: hidden;
+}
+
+.block-container:hover > .btn-back {
+  transform: translateZ(20px) rotateZ(15deg) rotateX(-20deg) rotateY(-20deg);
+}
+
+.block-container:hover > .btn-front {
+  transform: translateZ(80px) translateY(-5px) rotateX(15deg) rotateY(15deg);
+}
+
+/* Neo Brutalism */
+.neo-brutalism-blue {
+  background: #2b77e7;
+  position: relative;
+  border-radius: 10px;
+  border: #2b77e7;
+  box-shadow: 0.6vmin 0.6vmin #336cc1, 1vmin 1vmin #0092db, 1vmin 1vmin #0092db,
+    0.65vmin 1vmin #0092db, 1vmin 0.65vmin #0092db;
+}
+
+.neo-brutalism-white {
+  background: #fff;
+  border: #fff;
+  box-shadow: 0.6vmin 0.6vmin #fff, 1vmin 1vmin #d2e4ff, 1vmin 1vmin #d2e4ff,
+    0.65vmin 1vmin #d2e4ff, 1vmin 0.65vmin #d2e4ff;
+}
+
+/* Cute Glassmorphism Cards for 3D Scene */
+.glass-card {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-radius: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  padding: 15px 28px;
+  color: #1a1a1a;
+  min-width: 210px;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  animation: cardFloat 3.5s ease-in-out infinite alternate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.glass-card-pink {
+  background: rgba(255, 225, 230, 0.75);
+  box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.35),
+              0 0 18px 2px rgba(255, 182, 193, 0.45),
+              inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.glass-card-blue {
+  background: rgba(225, 240, 255, 0.75);
+  box-shadow: 0 8px 32px 0 rgba(162, 194, 252, 0.35),
+              0 0 18px 2px rgba(162, 194, 252, 0.45),
+              inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.glass-card-lavender {
+  background: rgba(245, 230, 255, 0.75);
+  box-shadow: 0 8px 32px 0 rgba(216, 187, 255, 0.35),
+              0 0 18px 2px rgba(216, 187, 255, 0.45),
+              inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.glass-card-peach {
+  background: rgba(255, 240, 225, 0.75);
+  box-shadow: 0 8px 32px 0 rgba(255, 218, 193, 0.35),
+              0 0 18px 2px rgba(255, 218, 193, 0.45),
+              inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.glass-card-mint {
+  background: rgba(225, 255, 235, 0.75);
+  box-shadow: 0 8px 32px 0 rgba(186, 255, 201, 0.35),
+              0 0 18px 2px rgba(186, 255, 201, 0.45),
+              inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.glass-card-lemon {
+  background: rgba(255, 255, 230, 0.75);
+  box-shadow: 0 8px 32px 0 rgba(255, 255, 209, 0.35),
+              0 0 18px 2px rgba(255, 255, 209, 0.45),
+              inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.glass-card-coral {
+  background: rgba(255, 230, 225, 0.75);
+  box-shadow: 0 8px 32px 0 rgba(255, 154, 162, 0.35),
+              0 0 18px 2px rgba(255, 154, 162, 0.45),
+              inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.glass-card:hover {
+  transform: translateY(-10px) scale(1.08);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 15px 45px 0 rgba(0, 0, 0, 0.15),
+              0 0 25px 6px currentColor;
+  color: #000000;
+}
+
+.glass-card .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-bottom: 2px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes cardFloat {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Futuristic Glowing Glassmorphic Welcome Plate */
+.futuristic-glass-plate {
+  background: rgba(20, 25, 45, 0.65); /* Dark cosmic translucent glass */
+  backdrop-filter: blur(24px) saturate(220%);
+  -webkit-backdrop-filter: blur(24px) saturate(220%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 20px; /* More compact borders matching standard cards */
+  padding: 18px 26px; /* Sleeker, tighter padding */
+  color: #ffffff;
+  text-align: center;
+  max-width: 440px; /* Made compact to match size of previous brutalist blue plate */
+  width: 90%;
+  margin: 0 auto;
+  box-shadow: 0 15px 35px 0 rgba(0, 0, 0, 0.45),
+              0 0 30px 4px rgba(0, 198, 255, 0.35),
+              0 0 60px 8px rgba(168, 85, 247, 0.2),
+              inset 0 1px 2px rgba(255, 255, 255, 0.45);
+  font-family: "Poppins", "Work Sans", sans-serif;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  pointer-events: auto;
+}
+
+.futuristic-glass-plate::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Animations for Futuristic Welcome Plate */
+.welcome-enter {
+  animation: welcomeSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.welcome-exit {
+  animation: welcomeSlideOut 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes welcomeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.92);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes welcomeSlideOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.9);
+    filter: blur(15px);
+  }
+}
+
+/* Premium Spylt-Inspired Global Preloader Screen in Gorgeous Blue Gradients */
+.cute-blue-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-color: #031427; /* Rich deep navy/space blue from Coolors palette */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: "Poppins", "Work Sans", sans-serif;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.8s ease;
+  overflow: hidden;
+}
+
+.cute-blue-preloader.preloader-exit {
+  opacity: 0;
+  transform: scale(1.05);
+  filter: blur(15px);
+  pointer-events: none;
+}
+
+/* Background Glowing Orbits */
+.preloader-glow-1 {
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 140, 240, 0.16) 0%, transparent 70%); /* Electric Blue glow */
+  top: 10%;
+  left: 5%;
+  animation: preloaderFloat 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.preloader-glow-2 {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%); /* Soft Cyan glow */
+  bottom: 5%;
+  right: 2%;
+  animation: preloaderFloat 12s ease-in-out infinite alternate-reverse;
+  pointer-events: none;
+}
+
+/* Spylt SVG Drawing Text */
+.spylt-logo-svg {
+  width: 90%;
+  max-width: 650px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 15px rgba(0, 140, 240, 0.25));
+}
+
+.spylt-text-draw {
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: 12px;
+  font-family: "Poppins", sans-serif;
+  fill: none;
+  stroke: #7dd3fc; /* Premium light blue stroke outline */
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-dashoffset 0.15s linear, fill 0.8s ease, stroke 0.8s ease;
+  stroke-dasharray: 1000;
+}
+
+.spylt-text-draw.spylt-text-loaded {
+  fill: #008cf0; /* Solid electric blue fill at 100% */
+  stroke: #e0f2fe; /* Light glowing white outline */
+  text-shadow: 0 0 30px rgba(0, 140, 240, 0.8);
+}
+
+/* Horizontal Progress Line Tracker (Matches spylt.com!) */
+.spylt-progress-container {
+  width: 320px;
+  max-width: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 36px;
+  position: relative;
+  z-index: 10;
+}
+
+.spylt-progress-bar-track {
+  width: 100%;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.08); /* Translucent dark track */
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.spylt-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8 0%, #008cf0 100%); /* Neon Blue Gradient */
+  box-shadow: 0 0 12px 2px #008cf0;
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.spylt-percentage-text {
+  font-family: "Work Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #bae6fd; /* Cute light ice blue */
+  margin-top: 14px;
+  text-shadow: 0 0 8px rgba(0, 140, 240, 0.4);
+}
+
+@keyframes preloaderFloat {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-30px) rotate(8deg); }
+}
+
+/* Beautiful Fade-in for glass cards in three scene once loaded */
+.glass-card-fade-in {
+  animation: cardFadeIn 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes cardFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+
